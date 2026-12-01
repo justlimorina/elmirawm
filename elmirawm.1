@@ -1,0 +1,43 @@
+.Dd December 1, 2026
+.Dt ELMIRAWM 1
+.Os
+.Sh NAME
+.Nm elmirawm
+.Nd Elmira clean-room floating-first Wayland compositor
+.Sh SYNOPSIS
+.Nm
+.Op Fl v
+.Op Fl d
+.Op Fl s Ar command
+.Sh DESCRIPTION
+.Nm
+is a floating-first Wayland compositor built on
+.Xr wlroots 7
+with Material Design 3 server-side borders and shadows, HiDPI scaling,
+standard Wayland shell protocols, XWayland support, and TOML configuration.
+.Sh OPTIONS
+.Bl -tag -width "-s command"
+.It Fl d
+Enable debug-level logging on standard error.
+.It Fl s Ar command
+Run
+.Ar command
+under
+.Pa /bin/sh -c
+after compositor startup.
+.It Fl v
+Print version information and exit cleanly.
+.El
+.Sh FILES
+.Bl -tag -width compact
+.It Pa ~/.config/elmira/config.toml
+Primary TOML configuration file (falls back to
+.Pa ~/.config/elmirawm/config.toml ) .
+.El
+.Sh SIGNALS
+.Bl -tag -width SIGHUP
+.It Dv SIGHUP
+Reload configuration safely; malformed files retain prior or default settings.
+.It Dv SIGINT , Dv SIGTERM
+Shut down the Wayland display loop cleanly.
+.El
